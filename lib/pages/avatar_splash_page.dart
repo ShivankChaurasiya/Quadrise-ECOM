@@ -18,7 +18,7 @@ class _AvatarSplashPageState extends State<AvatarSplashPage> {
     super.initState();
 
     // After 5 seconds, go to login page
-    Timer(const Duration(seconds: 5), () {
+    Timer(const Duration(seconds: 10), () {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => const LoginPage()),

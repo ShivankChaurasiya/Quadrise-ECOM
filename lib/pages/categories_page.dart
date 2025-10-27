@@ -56,8 +56,8 @@ class _CategoriesPageState extends State<CategoriesPage>
     final filteredVendors = vendors
         .where(
           (v) => v['vendor'].toString().toLowerCase().contains(
-            searchQuery.toLowerCase(),
-          ),
+                searchQuery.toLowerCase(),
+              ),
         )
         .toList();
 
@@ -84,10 +84,7 @@ class _CategoriesPageState extends State<CategoriesPage>
               DataCell(Text(vendor["address"])),
               DataCell(
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 4,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
                     color: vendor["status"] == "APPROVED"
                         ? Colors.green.shade100
@@ -122,7 +119,7 @@ class _CategoriesPageState extends State<CategoriesPage>
     );
   }
 
-  // 🧩 Dialog to Add Vendor
+  // Dialog to Add Vendor
   void _showAddVendorDialog() {
     String vendorName = "";
     String vendorPhone = "";
@@ -161,8 +158,6 @@ class _CategoriesPageState extends State<CategoriesPage>
                   onChanged: (value) => vendorAddress = value,
                 ),
                 const SizedBox(height: 20),
-
-                //  Link Vendor Button inside dialog
                 ElevatedButton.icon(
                   onPressed: () {
                     Navigator.pop(context);
@@ -184,24 +179,18 @@ class _CategoriesPageState extends State<CategoriesPage>
                       ),
                     );
                   },
-                  icon: const Icon(
-                    Icons.link,
-                    color: Colors.white,
-                  ), // ✅ icon white
+                  icon: const Icon(Icons.link, color: Colors.white),
                   label: const Text(
                     "Link Vendor",
                     style: TextStyle(
-                      color: Colors.white, // ✅ text white
-                      fontWeight: FontWeight.w600, // optional: makes text bold
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor:
-                        Colors.deepPurple, // same purple background
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 30,
-                      vertical: 16,
-                    ),
+                    backgroundColor: Colors.deepPurple,
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 30, vertical: 16),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -221,7 +210,7 @@ class _CategoriesPageState extends State<CategoriesPage>
     );
   }
 
-  //  UI
+  // UI
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -242,88 +231,126 @@ class _CategoriesPageState extends State<CategoriesPage>
       body: TabBarView(
         controller: _tabController,
         children: categories.map((category) {
-          return SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1100),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Vendors in $category",
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 20),
+          return LayoutBuilder(
+            builder: (context, constraints) {
+              bool isSmallScreen = constraints.maxWidth < 600;
 
-                    //  Search Bar + Add Vendor button
-                    Row(
+              return SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1100),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          flex: 3,
-                          child: TextField(
-                            decoration: const InputDecoration(
-                              hintText: "Search vendors",
-                              prefixIcon: Icon(Icons.search),
-                              border: OutlineInputBorder(),
-                            ),
-                            onChanged: (value) {
-                              setState(() {
-                                searchQuery = value;
-                              });
-                            },
+                        Text(
+                          "Vendors in $category",
+                          style: const TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
-                        const SizedBox(width: 16),
-                        ElevatedButton.icon(
-                          onPressed: _showAddVendorDialog,
-                          icon: const Icon(
-                            Icons.add_business,
-                            color: Colors.white,
-                          ), //  icon color
-                          label: const Text(
-                            "Add Vendor",
-                            style: TextStyle(
-                              color: Colors.white, //  text color
-                              fontWeight: FontWeight
-                                  .bold, // optional: makes text bolder
-                              letterSpacing: 0.5, // optional: improves spacing
-                            ),
+                        const SizedBox(height: 20),
+
+                        // Search Bar + Add Vendor button (responsive)
+                        if (isSmallScreen)
+                          Column(
+                            children: [
+                              TextField(
+                                decoration: const InputDecoration(
+                                  hintText: "Search vendors",
+                                  prefixIcon: Icon(Icons.search),
+                                  border: OutlineInputBorder(),
+                                ),
+                                onChanged: (value) {
+                                  setState(() {
+                                    searchQuery = value;
+                                  });
+                                },
+                              ),
+                              const SizedBox(height: 12),
+                              ElevatedButton.icon(
+                                onPressed: _showAddVendorDialog,
+                                icon: const Icon(Icons.add_business,
+                                    color: Colors.white),
+                                label: const Text(
+                                  "Add Vendor",
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.deepPurple,
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 20, vertical: 16),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          )
+                        else
+                          Row(
+                            children: [
+                              Expanded(
+                                child: TextField(
+                                  decoration: const InputDecoration(
+                                    hintText: "Search vendors",
+                                    prefixIcon: Icon(Icons.search),
+                                    border: OutlineInputBorder(),
+                                  ),
+                                  onChanged: (value) {
+                                    setState(() {
+                                      searchQuery = value;
+                                    });
+                                  },
+                                ),
+                              ),
+                              const SizedBox(width: 16),
+                              ElevatedButton.icon(
+                                onPressed: _showAddVendorDialog,
+                                icon: const Icon(Icons.add_business,
+                                    color: Colors.white),
+                                label: const Text(
+                                  "Add Vendor",
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.deepPurple,
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 20, vertical: 16),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.deepPurple, // button color
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 20,
-                              vertical: 16,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8),
-                            ),
+
+                        const SizedBox(height: 30),
+
+                        // Vendor Data Table
+                        Card(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          elevation: 3,
+                          child: Padding(
+                            padding: const EdgeInsets.all(12.0),
+                            child: _buildVendorTable(),
                           ),
                         ),
                       ],
                     ),
-
-                    const SizedBox(height: 30),
-
-                    // Vendor Data Table
-                    Card(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      elevation: 3,
-                      child: Padding(
-                        padding: const EdgeInsets.all(12.0),
-                        child: _buildVendorTable(),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-            ),
+              );
+            },
           );
         }).toList(),
       ),
