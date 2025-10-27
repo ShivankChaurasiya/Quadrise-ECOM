@@ -43,7 +43,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       appBar: AppBar(title: Text(role), backgroundColor: Colors.deepPurple),
       drawer: SideMenu(role: role, onItemSelected: onMenuItemSelected),
       body: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(1),
         child: currentPage == 'dashboard'
             ? ListView(
                 children: [
@@ -176,7 +176,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             : Center(
                 child: Text(
                   'This is the $currentPage page.',
-                  style: const TextStyle(fontSize: 22),
+                  style: const TextStyle(fontSize: 20),
                 ),
               ),
       ),

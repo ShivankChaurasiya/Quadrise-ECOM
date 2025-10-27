@@ -66,10 +66,15 @@ class SideMenu extends StatelessWidget {
             onTap: () => onItemSelected('dashboard'),
           ),
           ListTile(
-            leading: Icon(Icons.category),
-            title: Text('Categories'),
-            onTap: () => onItemSelected('Categories'),
+            leading: const Icon(Icons.category),
+            title: const Text('Categories'),
+            onTap: () {
+              onItemSelected('categories');
+              Navigator.pop(context); // close drawer
+              Navigator.pushNamed(context, '/categories');
+            },
           ),
+
           ListTile(
             leading: Icon(Icons.storefront),
             title: Text('Vendors'),
