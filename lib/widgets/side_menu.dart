@@ -13,7 +13,7 @@ class SideMenu extends StatelessWidget {
         children: [
           // Custom header instead of UserAccountsDrawerHeader
           Container(
-            color: Colors.purple,
+            color: Colors.deepPurple,
             padding: EdgeInsets.symmetric(vertical: 40, horizontal: 20),
             child: Row(
               children: [

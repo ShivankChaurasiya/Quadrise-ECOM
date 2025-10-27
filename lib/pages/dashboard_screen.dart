@@ -40,7 +40,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(role), backgroundColor: Colors.purple),
+      appBar: AppBar(title: Text(role), backgroundColor: Colors.deepPurple),
       drawer: SideMenu(role: role, onItemSelected: onMenuItemSelected),
       body: Padding(
         padding: const EdgeInsets.all(16),
